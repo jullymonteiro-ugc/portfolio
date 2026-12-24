@@ -247,7 +247,7 @@ const DADOS = {
     { numero: "7 dias", texto: "prazo de entrega" }
   ],
   fotoCapa: "midia/capa.jpg",                   // sua foto principal da capa
-  fotoSobre: "midia/sobre.jpg",                 // sua foto do dia a dia, na seção Sobre mim
+  fotoSobre: "midia/sobre.jpg?v=2",                 // sua foto do dia a dia, na seção Sobre mim
   sobreTexto: "Sou a <b>Jully Monteiro</b>, criadora UGC do <b>Rio de Janeiro</b>. Minha rotina é de verdade: cuidado com o cabelo ruivo, skincare sem filtro, treino, moda e vida real. É exatamente por isso que as marcas dos meus nichos combinam comigo — eu mostro o produto do jeito que a cliente usa em casa, com reação real e linguagem de amiga, e isso desperta curiosidade e desejo de conhecer e comprar.",
   diferenciais: [                               // seus 3 diferenciais
     { icone: "◎", titulo: "Estudo a dor do cliente da marca", texto: "Antes de gravar, entendo o que trava a compra e construo o vídeo para responder isso." },
@@ -436,6 +436,19 @@ document.getElementById('app').innerHTML =
   '<span>' + DADOS.cidade + ' · ' + DADOS.email + '</span>' +
 '</div></footer>';
 
+/* ===== comportamento dos vídeos (definido antes das abas) ===== */
+const ehToque = window.matchMedia('(hover: none)').matches;
+function ligarCards(raiz) {
+  raiz.querySelectorAll('.vcard').forEach(card => {
+    const video = card.querySelector('video');
+    card.addEventListener('click', () => abrirPlayer(card.dataset.video, card.dataset.titulo));
+    if (video && !ehToque) {
+      card.addEventListener('mouseenter', () => { video.muted = true; video.play().catch(() => {}); });
+      card.addEventListener('mouseleave', () => { video.pause(); });
+    }
+  });
+}
+
 /* ===== abas de nichos ===== */
 function mostrarNicho(nome) {
   const nicho = DADOS.nichos.find(n => n.nome === nome) || DADOS.nichos[0];
@@ -443,7 +456,7 @@ function mostrarNicho(nome) {
   document.getElementById('nicho-conteudo').innerHTML =
     '<h3 class="nicho-titulo">' + nicho.rotulo + ' <span>✦</span></h3>' +
     '<div class="fileira">' + nicho.videos.map(v => cardVideo(v, nicho.rotulo, false)).join('') + '</div>' +
-    (nicho.videos.length < 3 ? '<span class="aviso">Mínimo 3 vídeos: com menos, tire o nicho.</span>' : '');
+    '';
   ligarCards(document.getElementById('nicho-conteudo'));
 }
 document.querySelectorAll('.aba').forEach(a => a.addEventListener('click', () => mostrarNicho(a.dataset.nicho)));
@@ -475,17 +488,6 @@ document.getElementById('modal-fechar').addEventListener('click', fecharPlayer);
 modal.addEventListener('click', e => { if (e.target === modal) fecharPlayer(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('aberto')) fecharPlayer(); });
 
-const ehToque = window.matchMedia('(hover: none)').matches;
-function ligarCards(raiz) {
-  raiz.querySelectorAll('.vcard').forEach(card => {
-    const video = card.querySelector('video');
-    card.addEventListener('click', () => abrirPlayer(card.dataset.video, card.dataset.titulo));
-    if (video && !ehToque) {
-      card.addEventListener('mouseenter', () => { video.muted = true; video.play().catch(() => {}); });
-      card.addEventListener('mouseleave', () => { video.pause(); });
-    }
-  });
-}
 ligarCards(document.getElementById('destaques'));
 
 /* primeiro destaque toca sozinho (sem som) quando aparece na tela */
