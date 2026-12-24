@@ -255,33 +255,27 @@ const DADOS = {
     { icone: "✦", titulo: "Edição pronta pra anúncio", texto: "Gancho forte nos primeiros segundos, legendas na tela e som tratado, pronto para postar ou impulsionar." }
   ],
   destaques: [                                  // seus 3 melhores vídeos (o 1 é o mais forte)
+    { titulo: "Natal Natura — presente pra pessoa especial", nicho: "beleza", formato: "ADS", video: "midia/nichos/beleza/4.mp4", capa: "", res: "" },
     { titulo: "Isso fez meu cabelo crescer", nicho: "cabelo", formato: "antes e depois", video: "midia/nichos/cabelo/1.mp4", capa: "", res: "" },
-    { titulo: "Dica amiga", nicho: "beleza", formato: "ADS", video: "midia/nichos/beleza/1.mp4", capa: "", res: "" },
     { titulo: "Rotina Skincare", nicho: "skincare", formato: "review", video: "midia/nichos/skincare/1.mp4", capa: "", res: "" }
   ],
   nichos: [                                     // uma aba por nicho; vídeos em midia/nichos/<nicho>/
     { nome: "beleza", rotulo: "Beleza", videos: [
-      { titulo: "Natal Natura — presente pra pessoa especial", formato: "ADS", video: "midia/nichos/beleza/4.mp4", capa: "", res: "" },
       { titulo: "Dica amiga", formato: "ADS", video: "midia/nichos/beleza/1.mp4", capa: "", res: "" },
       { titulo: "Inauguração Wepink", formato: "nativo", video: "midia/nichos/beleza/3.mp4", capa: "", res: "" } ] },
     { nome: "cabelo", rotulo: "Cabelo", videos: [
-      { titulo: "Isso fez meu cabelo crescer", formato: "antes e depois", video: "midia/nichos/cabelo/1.mp4", capa: "", res: "" },
       { titulo: "Produto capilar", formato: "unboxing", video: "midia/nichos/cabelo/2.mp4", capa: "", res: "" },
       { titulo: "Hair care de paty girl", formato: "antes e depois", video: "midia/nichos/cabelo/3.mp4", capa: "", res: "" },
       { titulo: "Hair care reset", formato: "antes e depois", video: "midia/nichos/cabelo/4.mp4", capa: "", res: "" },
       { titulo: "Cuidado capilar", formato: "unboxing", video: "midia/nichos/cabelo/5.mp4", capa: "", res: "" } ] },
   ],
-  elogios: [                                    // depoimentos REAIS das marcas; texto vazio mostra a lacuna
-    { texto: "", marca: "Gold Spell", detalhe: "marca de cabelo" },
-    { texto: "", marca: "Sua próxima marca", detalhe: "contexto do trabalho" },
-    { texto: "", marca: "Sua próxima marca", detalhe: "contexto do trabalho" }
-  ],
+  elogios: [],                                  // depoimentos REAIS das marcas; vazio = seção mostra só as marcas atendidas
   marcas: ["Natura", "Gold Spell", "Kokeshi", "Eudora", "MFIT personal", "Dlk", "Beleza Ruiva"], // marcas que você já atendeu
   duvidas: [                                    // as 4 dúvidas do contato
     { pergunta: "Onde posso usar o conteúdo?", resposta: "Nas redes da sua marca, em anúncios, no site e na loja on-line. O que vale fica escrito na proposta." },
     { pergunta: "Por quanto tempo posso usar?", resposta: "O período de uso é combinado na proposta, de acordo com a campanha. Uso estendido também é possível." },
     { pergunta: "Tem exclusividade?", resposta: "Pode ter, se a campanha pedir. A exclusividade é combinada antes da gravação e entra na proposta." },
-    { pergunta: "Qual o prazo e o investimento?", resposta: "Entrega em até 7 dias. Vídeos de R$ 180 a R$ 350, com revisão combinada com a marca." }
+    { pergunta: "Qual o prazo e o investimento?", resposta: "Entrega em até 7 dias. O investimento é combinado de acordo com o escopo de cada campanha, com revisão combinada com a marca." }
   ]
 };
 
@@ -407,7 +401,7 @@ document.getElementById('app').innerHTML =
 '<section class="depo" id="marcas-falam"><div class="wrap">' +
   '<span class="eyebrow">O que as marcas falam</span>' +
   '<h2 class="sec-title">Quem já trabalhou comigo</h2>' +
-  '<p class="sec-sub">Depoimentos reais das marcas que já atendi.</p>' +
+  (DADOS.elogios.length ? '<p class="sec-sub">Depoimentos reais das marcas que já atendi.</p>' : '<p class="sec-sub">Marcas para as quais já criei conteúdo.</p>') +
   '<div class="depo-grid">' + DADOS.elogios.map(e =>
     '<article class="depo-card"><span class="aspas">“</span>' +
       (e.texto ? '<p class="texto">' + e.texto + '</p>'
@@ -424,7 +418,7 @@ document.getElementById('app').innerHTML =
   '<span class="eyebrow">Contato</span>' +
   '<h2>Seu produto merece <em>um vídeo que brilha</em>.</h2>' +
   '<p class="chamado">Bora trabalhar juntas? Me conta o produto e o objetivo que eu respondo com uma ideia de vídeo e o orçamento.</p>' +
-  '<span class="valores">Vídeos de R$ 180 a R$ 350 · entrega em até 7 dias</span>' +
+  '<span class="valores">Entrega em até 7 dias · orçamento de acordo com o escopo</span>' +
   '<div class="botoes">' +
     (whatsLink
       ? '<a class="btn btn-roxo" href="' + whatsLink + '" target="_blank" rel="noopener">Chamar no WhatsApp</a>'
